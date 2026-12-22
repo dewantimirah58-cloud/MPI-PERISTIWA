@@ -1,0 +1,1291 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MPI Petualangan Siaga Bencana - Kelas V SD</title>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com"></script>
+<!-- Google Fonts: Baloo 2 & Nunito -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<!-- Font Awesome Icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<script>
+tailwind.config = {
+theme: {
+extend: {
+fontFamily: {
+display: ['Baloo 2', 'cursive'],
+body: ['Nunito', 'sans-serif'],
+},
+colors: {
+skybrand: '#0EA5E9',
+skydeep: '#0369A1',
+navytitle: '#0C4A6E',
+leafgreen: '#10B981',
+leafdark: '#047857',
+sunorange: '#F97316',
+sunyellow: '#FACC15',
+}
+}
+}
+}
+</script>
+<style>
+body {
+font-family: 'Nunito', sans-serif;
+background: linear-gradient(135deg, #E0F2FE 0%, #ECFDF5 45%, #FFFBEB 100%);
+min-height: 100vh;
+overflow-x: hidden;
+}
+h1, h2, h3, h4, .font-display { font-family: 'Baloo 2', cursive; }
+
+.page-section {
+display: none;
+animation: pageFade 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.page-section.active { display: block; }
+@keyframes pageFade {
+from { opacity: 0; transform: translateY(16px) scale(0.99); }
+to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes floatSlow {
+0%, 100% { transform: translateY(0px); }
+50% { transform: translateY(-9px); }
+}
+@keyframes pulseGlow {
+0%, 100% { box-shadow: 0 10px 25px -5px rgba(249, 115, 22, 0.55); }
+50% { box-shadow: 0 18px 36px -4px rgba(249, 115, 22, 0.85); }
+}
+.animate-float { animation: floatSlow 3.6s ease-in-out infinite; }
+.btn-bounce {
+transition: transform 0.16s ease, box-shadow 0.16s ease, background-color 0.2s ease;
+}
+.btn-bounce:hover { transform: translateY(-3px); }
+.btn-bounce:active { transform: translateY(1px) scale(0.98); }
+.btn-start-glow { animation: pulseGlow 2.2s infinite; }
+
+.card-depth {
+box-shadow: 0 10px 25px -8px rgba(3, 105, 161, 0.18), 0 4px 10px -4px rgba(0, 0, 0, 0.06);
+}
+
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: #E0F2FE; }
+::-webkit-scrollbar-thumb { background: #0EA5E9; border-radius: 99px; }
+
+@media print {
+body { background: #FFFFFF !important; }
+#top-nav, .no-print { display: none !important; }
+.page-section { display: none !important; }
+#page-hasil { display: block !important; animation: none !important; }
+.print-card { box-shadow: none !important; border: 2px solid #0EA5E9 !important; }
+}
+</style>
+</head>
+<body class="text-slate-800 antialiased flex flex-col min-h-screen">
+
+<!-- =========================================================
+TOP NAVIGATION (HIDDEN ON COVER PAGE)
+========================================================== -->
+<header id="top-nav" class="hidden sticky top-0 z-40 bg-white/95 backdrop-blur-md shadow-md border-b-4 border-skybrand no-print">
+<div class="max-w-6xl mx-auto px-4 py-2 flex flex-wrap items-center justify-between gap-2">
+<div class="flex items-center gap-2.5">
+<div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-skybrand to-leafgreen flex items-center justify-center text-white shadow">
+<i class="fa-solid fa-compass text-xl"></i>
+</div>
+<div>
+<h2 class="text-base md:text-lg font-bold text-navytitle leading-none">Petualangan Siaga Bencana</h2>
+<p class="text-[11px] font-bold text-sunorange uppercase tracking-wider">Peristiwa Alam &bull; Kelas V SD</p>
+</div>
+</div>
+<nav class="flex flex-wrap items-center gap-1" aria-label="Tahapan Pembelajaran">
+<button onclick="navigateTo('cover')" class="nav-pill px-2.5 py-1.5 rounded-full text-xs sm:text-sm font-bold transition bg-slate-100 hover:bg-sky-100 text-slate-700" data-target="cover"><i class="fa-solid fa-house mr-1"></i>Beranda</button>
+<button onclick="navigateTo('tujuan')" class="nav-pill px-2.5 py-1.5 rounded-full text-xs sm:text-sm font-bold transition bg-slate-100 hover:bg-sky-100 text-slate-700" data-target="tujuan"><i class="fa-solid fa-map-location-dot mr-1"></i>Tujuan</button>
+<button onclick="navigateTo('diagnostik')" class="nav-pill px-2.5 py-1.5 rounded-full text-xs sm:text-sm font-bold transition bg-slate-100 hover:bg-sky-100 text-slate-700" data-target="diagnostik"><i class="fa-solid fa-clipboard-question mr-1"></i>Diagnostik</button>
+<button onclick="navigateTo('materi')" class="nav-pill px-2.5 py-1.5 rounded-full text-xs sm:text-sm font-bold transition bg-slate-100 hover:bg-sky-100 text-slate-700" data-target="materi"><i class="fa-solid fa-book-open mr-1"></i>Materi</button>
+<button onclick="navigateTo('menu-game')" class="nav-pill px-2.5 py-1.5 rounded-full text-xs sm:text-sm font-bold transition bg-slate-100 hover:bg-sky-100 text-slate-700" data-target="menu-game"><i class="fa-solid fa-gamepad mr-1"></i>Game</button>
+<button onclick="navigateTo('hasil')" class="nav-pill px-2.5 py-1.5 rounded-full text-xs sm:text-sm font-bold transition bg-slate-100 hover:bg-sky-100 text-slate-700" data-target="hasil"><i class="fa-solid fa-trophy mr-1"></i>Hasil</button>
+<button onclick="navigateTo('profil')" class="nav-pill px-2.5 py-1.5 rounded-full text-xs sm:text-sm font-bold transition bg-slate-100 hover:bg-sky-100 text-slate-700" data-target="profil"><i class="fa-solid fa-user-graduate mr-1"></i>Profil</button>
+</nav>
+</div>
+</header>
+
+<!-- Custom Toast -->
+<div id="toast-box" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden px-5 py-3 rounded-2xl shadow-2xl font-bold text-white bg-navytitle items-center gap-2.5 text-sm sm:text-base border-2 border-sunyellow">
+<i id="toast-icon" class="fa-solid fa-circle-info text-sunyellow"></i>
+<span id="toast-text">Pesan</span>
+</div>
+
+<!-- Custom Confirm Modal (No confirm()) -->
+<div id="confirm-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm items-center justify-center p-4 no-print">
+<div class="bg-white rounded-3xl max-w-md w-full p-6 border-4 border-sunorange shadow-2xl text-center">
+<div class="w-16 h-16 mx-auto mb-3 rounded-full bg-orange-100 text-sunorange flex items-center justify-center text-3xl">
+<i class="fa-solid fa-triangle-exclamation"></i>
+</div>
+<h3 class="text-2xl font-bold text-navytitle mb-2">Ulangi Pembelajaran?</h3>
+<p class="text-slate-600 font-semibold mb-6">Semua skor permainan dan nama siswa pada sesi ini akan dihapus. Kamu yakin ingin mulai dari awal?</p>
+<div class="flex justify-center gap-3">
+<button onclick="closeConfirmModal()" class="px-5 py-2.5 rounded-2xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold">Batal</button>
+<button onclick="confirmResetAll()" class="px-5 py-2.5 rounded-2xl bg-sunorange hover:bg-orange-600 text-white font-bold shadow">Ya, Ulangi</button>
+</div>
+</div>
+</div>
+
+<!-- Disaster Detail Modal -->
+<div id="disaster-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm items-center justify-center p-4 no-print">
+<div class="bg-white rounded-[2rem] max-w-lg w-full p-6 border-4 border-skybrand shadow-2xl relative max-h-[90vh] overflow-y-auto">
+<button onclick="closeDisasterModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-rose-100 hover:bg-rose-200 text-rose-600 font-bold flex items-center justify-center" aria-label="Tutup">
+<i class="fa-solid fa-xmark"></i>
+</button>
+<div id="dm-svg" class="w-full h-40 rounded-2xl overflow-hidden mb-4 bg-sky-50 border-2 border-sky-100 flex items-center justify-center"></div>
+<h3 id="dm-title" class="text-2xl sm:text-3xl font-bold text-navytitle mb-2"></h3>
+<div class="space-y-3 text-sm sm:text-base font-semibold text-slate-700">
+<div class="bg-sky-50 p-3 rounded-2xl border border-sky-200"><span class="text-skydeep font-bold">Pengertian:</span> <span id="dm-desc"></span></div>
+<div class="bg-orange-50 p-3 rounded-2xl border border-orange-200"><span class="text-sunorange font-bold">Penyebab:</span> <span id="dm-cause"></span></div>
+<div class="bg-rose-50 p-3 rounded-2xl border border-rose-200"><span class="text-rose-600 font-bold">Dampak:</span> <span id="dm-impact"></span></div>
+<div class="bg-amber-50 p-3 rounded-2xl border border-amber-200"><span class="text-amber-700 font-bold"><i class="fa-solid fa-lightbulb mr-1"></i>Fakta Menarik:</span> <span id="dm-fact"></span></div>
+</div>
+</div>
+</div>
+
+<main class="flex-1 max-w-6xl w-full mx-auto px-4 py-5 sm:py-7">
+
+<!-- =========================================================
+1. HALAMAN BERANDA (COVER) - ONLY ONE "MULAI" BUTTON
+========================================================== -->
+<section id="page-cover" class="page-section active">
+<div class="relative rounded-[2.5rem] overflow-hidden shadow-2xl border-4 border-white bg-gradient-to-b from-sky-400 via-sky-300 to-emerald-200 p-6 sm:p-10 text-center min-h-[84vh] flex flex-col justify-between items-center">
+<!-- Sun, Clouds & Stars -->
+<div class="absolute top-6 right-8 w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-yellow-300 shadow-[0_0_55px_rgba(250,204,21,0.95)] pointer-events-none"></div>
+<div class="absolute top-12 left-6 text-white/90 text-5xl sm:text-7xl animate-float pointer-events-none"><i class="fa-solid fa-cloud"></i></div>
+<div class="absolute top-28 right-32 text-white/80 text-4xl sm:text-6xl animate-float pointer-events-none" style="animation-delay:1.2s"><i class="fa-solid fa-cloud"></i></div>
+<i class="fa-solid fa-star text-sunyellow text-2xl absolute top-16 left-1/4 animate-pulse pointer-events-none"></i>
+<i class="fa-solid fa-star text-white text-xl absolute top-36 right-1/4 animate-pulse pointer-events-none"></i>
+
+<!-- Top Badge -->
+<div class="relative z-10 inline-flex items-center gap-2 bg-white/95 px-5 py-2 rounded-full shadow-md border-2 border-skybrand text-navytitle font-bold text-sm sm:text-base">
+<i class="fa-solid fa-compass text-sunorange"></i>
+<span>Petualangan Siaga Bencana &bull; Kelas V Sekolah Dasar</span>
+</div>
+
+<!-- Hero Title -->
+<div class="relative z-10 max-w-4xl mx-auto my-4">
+<h1 class="text-3xl sm:text-5xl md:text-6xl font-extrabold text-white drop-shadow-[0_5px_0_rgba(3,105,161,0.95)] tracking-wide leading-tight">
+MEDIA PEMBELAJARAN INTERAKTIF
+</h1>
+<div class="mt-3 inline-block bg-gradient-to-r from-sunorange to-amber-500 text-white px-6 sm:px-9 py-2.5 rounded-3xl shadow-lg border-4 border-white">
+<p class="text-xl sm:text-3xl font-display font-bold tracking-wide">PERISTIWA ALAM (BENCANA ALAM)</p>
+</div>
+<p class="mt-3 text-navytitle font-extrabold text-base sm:text-lg bg-white/75 inline-block px-5 py-1.5 rounded-full backdrop-blur">
+"Yuk, jelajahi alam, kenali bencana, dan belajar menjadi anak yang tanggap!"
+</p>
+</div>
+
+<!-- Rich Cover Scene with Mirah & Redana + Disasters + Gear -->
+<div class="relative z-10 w-full max-w-4xl mx-auto my-2">
+<div class="bg-white/45 backdrop-blur-sm rounded-3xl p-3 sm:p-5 border-2 border-white/90 shadow-inner">
+<svg viewBox="0 0 860 230" class="w-full h-auto" aria-label="Ilustrasi Petualangan Mirah dan Redana">
+<!-- Hills -->
+<path d="M0,190 Q180,110 380,190 T860,190 L860,230 L0,230 Z" fill="#34D399"/>
+<path d="M0,200 Q260,145 520,200 T860,200 L860,230 L0,230 Z" fill="#10B981"/>
+<!-- Volcano -->
+<polygon points="45,190 120,65 195,190" fill="#475569"/>
+<polygon points="103,92 120,65 137,92 126,99 120,90 114,99" fill="#F97316"/>
+<circle cx="120" cy="48" r="14" fill="#CBD5E1" opacity="0.85"/>
+<!-- Rain -->
+<g transform="translate(215, 22)">
+<path d="M22,38 a15,15 0 0,1 15,-15 a19,19 0 0,1 35,-3 a15,15 0 0,1 24,18 z" fill="#64748B"/>
+<line x1="35" y1="48" x2="29" y2="70" stroke="#0284C7" stroke-width="3.5" stroke-linecap="round"/>
+<line x1="55" y1="48" x2="49" y2="70" stroke="#0284C7" stroke-width="3.5" stroke-linecap="round"/>
+<line x1="75" y1="48" x2="69" y2="70" stroke="#0284C7" stroke-width="3.5" stroke-linecap="round"/>
+</g>
+<!-- Tsunami Wave -->
+<path d="M625,195 Q645,105 730,100 Q695,130 742,150 Q785,165 825,195 Z" fill="#0EA5E9"/>
+<path d="M726,102 Q710,115 722,126" stroke="#FFFFFF" stroke-width="4" fill="none" stroke-linecap="round"/>
+<!-- Earthquake crack -->
+<polyline points="560,192 572,204 562,216 578,228" fill="none" stroke="#78350F" stroke-width="4" stroke-linecap="round"/>
+<!-- Emergency Kit Icons (Book, Compass, Backpack) -->
+<g transform="translate(245, 145)">
+<rect x="0" y="10" width="38" height="30" rx="5" fill="#F97316" stroke="#FFFFFF" stroke-width="2"/>
+<rect x="8" y="18" width="22" height="12" rx="3" fill="#FDE68A"/>
+</g>
+<g transform="translate(595, 145)">
+<rect x="0" y="8" width="34" height="34" rx="8" fill="#0284C7" stroke="#FFFFFF" stroke-width="2"/>
+<circle cx="17" cy="25" r="9" fill="#FFFFFF"/>
+<polygon points="17,18 20,25 17,32 14,25" fill="#EF4444"/>
+</g>
+<!-- Karakter 1: MIRAH (Perempuan SD, poni & dua kepang) -->
+<g transform="translate(320, 48)">
+<!-- Braids -->
+<ellipse cx="18" cy="64" rx="9" ry="18" fill="#1E293B"/>
+<ellipse cx="82" cy="64" rx="9" ry="18" fill="#1E293B"/>
+<circle cx="20" cy="48" r="5" fill="#EF4444"/>
+<circle cx="80" cy="48" r="5" fill="#EF4444"/>
+<!-- Uniform -->
+<rect x="28" y="76" width="44" height="38" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+<path d="M22,135 L78,135 L70,108 L30,108 Z" fill="#EF4444"/>
+<polygon points="50,76 45,92 50,100 55,92" fill="#DC2626"/>
+<!-- Head -->
+<circle cx="50" cy="48" r="24" fill="#FDE68A" stroke="#F59E0B" stroke-width="2"/>
+<path d="M26,45 Q26,18 50,18 Q74,18 74,45 Q65,34 50,34 Q35,34 26,45 Z" fill="#1E293B"/>
+<circle cx="42" cy="48" r="3" fill="#1E293B"/>
+<circle cx="58" cy="48" r="3" fill="#1E293B"/>
+<circle cx="36" cy="54" r="3.5" fill="#FCA5A5" opacity="0.7"/>
+<circle cx="64" cy="54" r="3.5" fill="#FCA5A5" opacity="0.7"/>
+<path d="M43,57 Q50,64 57,57" fill="none" stroke="#DC2626" stroke-width="3" stroke-linecap="round"/>
+<!-- Waving Hand -->
+<line x1="28" y1="84" x2="8" y2="62" stroke="#FDE68A" stroke-width="8" stroke-linecap="round"/>
+<text x="50" y="156" font-family="Nunito" font-size="13" font-weight="800" fill="#0C4A6E" text-anchor="middle">Mirah</text>
+</g>
+<!-- Karakter 2: REDANA (Laki-laki SD, rambut rapi) -->
+<g transform="translate(450, 48)">
+<!-- Uniform -->
+<rect x="28" y="76" width="44" height="38" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+<rect x="28" y="108" width="44" height="27" rx="6" fill="#EF4444"/>
+<polygon points="50,76 45,92 50,100 55,92" fill="#DC2626"/>
+<!-- Head -->
+<circle cx="50" cy="48" r="24" fill="#FDE68A" stroke="#F59E0B" stroke-width="2"/>
+<path d="M26,44 Q26,18 52,18 Q76,18 74,44 Q64,30 48,30 Q34,30 26,44 Z" fill="#1E293B"/>
+<circle cx="42" cy="48" r="3" fill="#1E293B"/>
+<circle cx="58" cy="48" r="3" fill="#1E293B"/>
+<path d="M43,57 Q50,64 57,57" fill="none" stroke="#DC2626" stroke-width="3" stroke-linecap="round"/>
+<!-- Waving Hand -->
+<line x1="72" y1="84" x2="92" y2="62" stroke="#FDE68A" stroke-width="8" stroke-linecap="round"/>
+<text x="50" y="156" font-family="Nunito" font-size="13" font-weight="800" fill="#0C4A6E" text-anchor="middle">Redana</text>
+</g>
+</svg>
+</div>
+</div>
+
+<!-- ONLY ONE BUTTON ON COVER PAGE -->
+<div class="relative z-10 mt-3 mb-2">
+<button onclick="navigateTo('tujuan')" class="btn-bounce btn-start-glow inline-flex items-center gap-3 bg-gradient-to-b from-orange-400 to-sunorange hover:from-orange-500 hover:to-orange-600 text-white font-display font-bold text-2xl sm:text-3xl px-12 py-3.5 rounded-full border-4 border-white shadow-xl cursor-pointer">
+<span>MULAI</span>
+<i class="fa-solid fa-circle-play text-3xl"></i>
+</button>
+</div>
+</div>
+</section>
+
+<!-- =========================================================
+2. HALAMAN TUJUAN PEMBELAJARAN
+========================================================== -->
+<section id="page-tujuan" class="page-section">
+<div class="bg-white rounded-[2.2rem] card-depth border-4 border-sky-200 p-6 sm:p-10 relative overflow-hidden">
+<div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+<div class="flex items-center gap-4">
+<div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-skybrand to-blue-600 text-white flex items-center justify-center shadow-lg text-2xl">
+<i class="fa-solid fa-map-location-dot"></i>
+</div>
+<div>
+<h2 class="text-2xl sm:text-4xl font-bold text-navytitle">Peta Tujuan Pembelajaran</h2>
+<p class="text-slate-500 font-semibold">Langkah-langkah petualangan belajar kita hari ini</p>
+</div>
+</div>
+<!-- Guide Bubble -->
+<div class="flex items-center gap-3 bg-amber-50 border-2 border-amber-300 rounded-2xl px-4 py-2.5 max-w-sm">
+<span class="text-3xl">👧🏻👦🏻</span>
+<p class="text-xs sm:text-sm font-bold text-navytitle">"Siapkan dirimu! Kita akan belajar mengenal berbagai peristiwa alam."</p>
+</div>
+</div>
+
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-8">
+<div class="bg-sky-50 p-5 rounded-3xl border-2 border-sky-200 flex gap-4 items-start">
+<span class="w-11 h-11 rounded-2xl bg-skybrand text-white font-display font-bold text-2xl flex items-center justify-center flex-shrink-0 shadow">1</span>
+<div>
+<h3 class="font-bold text-navytitle text-lg mb-1"><i class="fa-solid fa-cloud-sun text-skybrand mr-1"></i>Pengertian</h3>
+<p class="text-sm font-semibold text-slate-700">Menjelaskan pengertian peristiwa alam dan bencana alam.</p>
+</div>
+</div>
+<div class="bg-emerald-50 p-5 rounded-3xl border-2 border-emerald-200 flex gap-4 items-start">
+<span class="w-11 h-11 rounded-2xl bg-leafgreen text-white font-display font-bold text-2xl flex items-center justify-center flex-shrink-0 shadow">2</span>
+<div>
+<h3 class="font-bold text-leafdark text-lg mb-1"><i class="fa-solid fa-layer-group text-leafgreen mr-1"></i>Jenis Bencana</h3>
+<p class="text-sm font-semibold text-slate-700">Mengidentifikasi berbagai jenis bencana alam.</p>
+</div>
+</div>
+<div class="bg-orange-50 p-5 rounded-3xl border-2 border-orange-200 flex gap-4 items-start">
+<span class="w-11 h-11 rounded-2xl bg-sunorange text-white font-display font-bold text-2xl flex items-center justify-center flex-shrink-0 shadow">3</span>
+<div>
+<h3 class="font-bold text-orange-700 text-lg mb-1"><i class="fa-solid fa-magnifying-glass text-sunorange mr-1"></i>Penyebab & Dampak</h3>
+<p class="text-sm font-semibold text-slate-700">Menjelaskan penyebab dan dampak bencana alam.</p>
+</div>
+</div>
+<div class="bg-amber-50 p-5 rounded-3xl border-2 border-amber-200 flex gap-4 items-start">
+<span class="w-11 h-11 rounded-2xl bg-amber-500 text-white font-display font-bold text-2xl flex items-center justify-center flex-shrink-0 shadow">4</span>
+<div>
+<h3 class="font-bold text-amber-800 text-lg mb-1"><i class="fa-solid fa-shield-heart text-amber-500 mr-1"></i>Tindakan Siaga</h3>
+<p class="text-sm font-semibold text-slate-700">Mengidentifikasi tindakan yang tepat sebelum, saat, dan setelah terjadi bencana alam.</p>
+</div>
+</div>
+<div class="bg-teal-50 p-5 rounded-3xl border-2 border-teal-200 flex gap-4 items-start md:col-span-2">
+<span class="w-11 h-11 rounded-2xl bg-teal-500 text-white font-display font-bold text-2xl flex items-center justify-center flex-shrink-0 shadow">5</span>
+<div>
+<h3 class="font-bold text-teal-800 text-lg mb-1"><i class="fa-solid fa-seedling text-teal-500 mr-1"></i>Sikap Peduli</h3>
+<p class="text-sm font-semibold text-slate-700">Menunjukkan sikap peduli dan tanggap terhadap lingkungan sekitar.</p>
+</div>
+</div>
+</div>
+
+<div class="flex flex-wrap justify-between gap-4 pt-2 border-t-2 border-slate-100">
+<button onclick="navigateTo('cover')" class="btn-bounce px-6 py-3 rounded-2xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold flex items-center gap-2 shadow">
+<i class="fa-solid fa-arrow-left"></i> KEMBALI
+</button>
+<button onclick="navigateTo('diagnostik')" class="btn-bounce px-8 py-3 rounded-2xl bg-gradient-to-r from-leafgreen to-emerald-600 text-white font-bold flex items-center gap-2 shadow-lg">
+LANJUTKAN <i class="fa-solid fa-arrow-right"></i>
+</button>
+</div>
+</div>
+</section>
+
+<!-- =========================================================
+3. HALAMAN ASESMEN AWAL / DIAGNOSTIK
+========================================================== -->
+<section id="page-diagnostik" class="page-section">
+<div class="bg-white rounded-[2.2rem] card-depth border-4 border-amber-200 p-6 sm:p-10">
+<div class="flex flex-wrap items-center justify-between gap-4 mb-5">
+<div class="flex items-center gap-4">
+<div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-400 to-sunorange text-white flex items-center justify-center shadow-lg text-2xl">
+<i class="fa-solid fa-lightbulb"></i>
+</div>
+<div>
+<h2 class="text-2xl sm:text-3xl font-bold text-orange-600">Asesmen Awal (Diagnostik)</h2>
+<p class="text-slate-600 font-semibold text-sm sm:text-base">"Jawablah sesuai pengetahuanmu. Tidak perlu takut salah, karena kita sedang belajar!"</p>
+</div>
+</div>
+<div id="diag-progress-badge" class="bg-amber-100 text-amber-800 font-bold px-4 py-2 rounded-full border-2 border-amber-300">
+Soal 1 / 5
+</div>
+</div>
+
+<!-- Progress Bar -->
+<div class="w-full h-3 bg-amber-100 rounded-full overflow-hidden mb-6">
+<div id="diag-progress-bar" class="h-full bg-gradient-to-r from-amber-400 to-sunorange transition-all duration-300" style="width: 20%;"></div>
+</div>
+
+<div id="diag-quiz-area" class="bg-sky-50/70 rounded-3xl p-5 sm:p-8 border-2 border-sky-200">
+<p id="diag-question-text" class="text-lg sm:text-xl font-bold text-navytitle mb-5 leading-relaxed"></p>
+<div id="diag-options" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
+<div id="diag-feedback" class="hidden mt-5 p-4 rounded-2xl font-bold text-sm sm:text-base border-2"></div>
+<div class="mt-6 flex flex-wrap justify-between items-center gap-3">
+<button onclick="resetDiagnostik()" class="px-4 py-2 rounded-xl bg-white border-2 border-slate-300 text-slate-700 font-bold text-sm hover:bg-slate-100">
+<i class="fa-solid fa-rotate-right mr-1"></i> Ulangi Asesmen
+</button>
+<button id="diag-next-btn" onclick="nextDiagQuestion()" class="hidden btn-bounce px-6 py-2.5 rounded-2xl bg-sunorange text-white font-bold shadow-md hover:bg-orange-600">
+Soal Berikutnya <i class="fa-solid fa-chevron-right ml-1"></i>
+</button>
+</div>
+</div>
+
+<div id="diag-result-area" class="hidden text-center bg-gradient-to-br from-emerald-50 to-sky-50 rounded-3xl p-8 border-2 border-emerald-200">
+<div class="text-6xl mb-3">🌟</div>
+<h3 class="text-2xl sm:text-3xl font-bold text-leafdark mb-2">Asesmen Awal Selesai!</h3>
+<p class="text-slate-600 font-semibold mb-4">Skor awalmu (terpisah dari nilai akhir permainan):</p>
+<div class="inline-block bg-white px-8 py-4 rounded-3xl shadow-md border-4 border-leafgreen mb-5">
+<span id="diag-final-score" class="text-5xl font-display font-bold text-leafgreen">0</span>
+<span class="text-2xl font-bold text-slate-400"> / 100</span>
+</div>
+<p id="diag-final-msg" class="text-base sm:text-lg font-bold text-navytitle mb-5"></p>
+<button onclick="resetDiagnostik()" class="px-6 py-2.5 rounded-2xl bg-amber-400 hover:bg-amber-500 text-slate-900 font-bold shadow">
+<i class="fa-solid fa-rotate-right mr-1"></i> Coba Lagi
+</button>
+</div>
+
+<div class="flex flex-wrap justify-between gap-4 pt-6 mt-6 border-t-2 border-slate-100">
+<button onclick="navigateTo('tujuan')" class="btn-bounce px-6 py-3 rounded-2xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold flex items-center gap-2 shadow">
+<i class="fa-solid fa-arrow-left"></i> KEMBALI
+</button>
+<button onclick="navigateTo('materi')" class="btn-bounce px-8 py-3 rounded-2xl bg-gradient-to-r from-skybrand to-blue-600 text-white font-bold flex items-center gap-2 shadow-lg">
+LANJUT KE MATERI <i class="fa-solid fa-arrow-right"></i>
+</button>
+</div>
+</div>
+</section>
+
+<!-- =========================================================
+4. HALAMAN MATERI UTAMA
+========================================================== -->
+<section id="page-materi" class="page-section">
+<div class="bg-white rounded-[2.2rem] card-depth border-4 border-emerald-200 p-6 sm:p-10">
+<div class="flex flex-wrap items-center justify-between gap-4 mb-5">
+<div class="flex items-center gap-4">
+<div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-leafgreen to-teal-600 text-white flex items-center justify-center shadow-lg text-2xl">
+<i class="fa-solid fa-book-open"></i>
+</div>
+<div>
+<h2 class="text-2xl sm:text-4xl font-bold text-leafdark">Buku Digital Petualangan</h2>
+<p class="text-slate-500 font-semibold">Pilih bab materi di bawah ini untuk mulai membaca</p>
+</div>
+</div>
+</div>
+
+<!-- Tabs -->
+<div class="flex flex-wrap gap-2 mb-6" id="materi-tabs">
+<button onclick="switchMateriTab('A')" class="materi-tab px-4 py-2.5 rounded-2xl font-bold text-sm sm:text-base transition bg-skybrand text-white shadow" data-tab="A">A. Pengertian</button>
+<button onclick="switchMateriTab('B')" class="materi-tab px-4 py-2.5 rounded-2xl font-bold text-sm sm:text-base transition bg-slate-100 text-slate-700 hover:bg-sky-100" data-tab="B">B. Jenis Bencana (9)</button>
+<button onclick="switchMateriTab('C')" class="materi-tab px-4 py-2.5 rounded-2xl font-bold text-sm sm:text-base transition bg-slate-100 text-slate-700 hover:bg-sky-100" data-tab="C">C. Penyebab</button>
+<button onclick="switchMateriTab('D')" class="materi-tab px-4 py-2.5 rounded-2xl font-bold text-sm sm:text-base transition bg-slate-100 text-slate-700 hover:bg-sky-100" data-tab="D">D. Dampak</button>
+<button onclick="switchMateriTab('E')" class="materi-tab px-4 py-2.5 rounded-2xl font-bold text-sm sm:text-base transition bg-slate-100 text-slate-700 hover:bg-sky-100" data-tab="E">E. Mitigasi & Siaga</button>
+</div>
+
+<!-- A. Pengertian -->
+<div id="materi-A" class="materi-panel grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="bg-sky-50 rounded-3xl p-6 border-2 border-sky-200">
+<div class="w-16 h-16 rounded-2xl bg-skybrand text-white flex items-center justify-center text-3xl mb-3 shadow"><i class="fa-solid fa-cloud-sun"></i></div>
+<h3 class="text-2xl font-bold text-navytitle mb-2">Apa itu Peristiwa Alam?</h3>
+<p class="text-slate-700 font-semibold leading-relaxed">Peristiwa alam adalah kejadian yang terjadi secara alami di alam tanpa dibuat oleh manusia. Contohnya hujan, pelangi, angin bertiup, serta siang dan malam.</p>
+</div>
+<div class="bg-orange-50 rounded-3xl p-6 border-2 border-orange-200">
+<div class="w-16 h-16 rounded-2xl bg-sunorange text-white flex items-center justify-center text-3xl mb-3 shadow"><i class="fa-solid fa-house-crack"></i></div>
+<h3 class="text-2xl font-bold text-sunorange mb-2">Apa itu Bencana Alam?</h3>
+<p class="text-slate-700 font-semibold leading-relaxed">Bencana alam adalah peristiwa alam yang sangat kuat sehingga menimbulkan kerusakan lingkungan, kerugian harta benda, bahkan korban jiwa.</p>
+</div>
+</div>
+
+<!-- B. Jenis-Jenis Bencana Alam (9 Unique SVG Cards) -->
+<div id="materi-B" class="materi-panel hidden">
+<p class="text-slate-600 font-bold mb-4"><i class="fa-solid fa-hand-pointer text-sunorange mr-1"></i> Klik setiap kartu bencana untuk melihat detail lengkapnya!</p>
+<div id="disaster-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+</div>
+
+<!-- C. Penyebab -->
+<div id="materi-C" class="materi-panel hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+<div class="bg-amber-50 p-5 rounded-3xl border-2 border-amber-200">
+<div class="text-3xl mb-2">🧩</div>
+<h4 class="font-bold text-navytitle text-lg">Pergeseran Lempeng Bumi</h4>
+<p class="text-sm font-semibold text-slate-600">Memicu gempa bumi dan tsunami di dasar laut.</p>
+</div>
+<div class="bg-sky-50 p-5 rounded-3xl border-2 border-sky-200">
+<div class="text-3xl mb-2">🌧️</div>
+<h4 class="font-bold text-navytitle text-lg">Hujan Deras</h4>
+<p class="text-sm font-semibold text-slate-600">Curah hujan tinggi bisa menyebabkan banjir dan longsor.</p>
+</div>
+<div class="bg-orange-50 p-5 rounded-3xl border-2 border-orange-200">
+<div class="text-3xl mb-2">🌋</div>
+<h4 class="font-bold text-navytitle text-lg">Aktivitas Gunung Berapi</h4>
+<p class="text-sm font-semibold text-slate-600">Tekanan magma mendorong terjadinya gunung meletus.</p>
+</div>
+<div class="bg-cyan-50 p-5 rounded-3xl border-2 border-cyan-200">
+<div class="text-3xl mb-2">🌊</div>
+<h4 class="font-bold text-navytitle text-lg">Gelombang Laut</h4>
+<p class="text-sm font-semibold text-slate-600">Angin kencang di laut memicu gelombang pasang.</p>
+</div>
+<div class="bg-yellow-50 p-5 rounded-3xl border-2 border-yellow-200">
+<div class="text-3xl mb-2">☀️</div>
+<h4 class="font-bold text-navytitle text-lg">Kekeringan Panjang</h4>
+<p class="text-sm font-semibold text-slate-600">Kemarau lama membuat tanah kering dan rawan kebakaran.</p>
+</div>
+<div class="bg-rose-50 p-5 rounded-3xl border-2 border-rose-200">
+<div class="text-3xl mb-2">🗑️</div>
+<h4 class="font-bold text-rose-700 text-lg">Ulah Manusia</h4>
+<p class="text-sm font-semibold text-slate-600">Buang sampah di sungai dan menebang hutan liar memperparah bencana.</p>
+</div>
+</div>
+
+<!-- D. Dampak -->
+<div id="materi-D" class="materi-panel hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+<div class="bg-sky-50 p-5 rounded-3xl border-2 border-sky-200 flex gap-3 items-start"><span class="text-3xl">🏠</span><div><h4 class="font-bold text-navytitle">Kerusakan Bangunan</h4><p class="text-sm font-semibold text-slate-600">Rumah, sekolah, jalan, dan jembatan bisa rusak.</p></div></div>
+<div class="bg-rose-50 p-5 rounded-3xl border-2 border-rose-200 flex gap-3 items-start"><span class="text-3xl">🚑</span><div><h4 class="font-bold text-rose-700">Korban Jiwa & Luka</h4><p class="text-sm font-semibold text-slate-600">Membahayakan keselamatan manusia jika tidak siaga.</p></div></div>
+<div class="bg-amber-50 p-5 rounded-3xl border-2 border-amber-200 flex gap-3 items-start"><span class="text-3xl">📚</span><div><h4 class="font-bold text-amber-800">Kegiatan Belajar Terganggu</h4><p class="text-sm font-semibold text-slate-600">Sekolah bisa libur sementara atau rusak.</p></div></div>
+<div class="bg-emerald-50 p-5 rounded-3xl border-2 border-emerald-200 flex gap-3 items-start"><span class="text-3xl">🌳</span><div><h4 class="font-bold text-leafdark">Kerusakan Lingkungan</h4><p class="text-sm font-semibold text-slate-600">Hutan, lahan pertanian, dan habitat hewan rusak.</p></div></div>
+<div class="bg-cyan-50 p-5 rounded-3xl border-2 border-cyan-200 flex gap-3 items-start"><span class="text-3xl">💧</span><div><h4 class="font-bold text-cyan-800">Kurang Air Bersih</h4><p class="text-sm font-semibold text-slate-600">Kesulitan air minum dan makanan saat bencana.</p></div></div>
+<div class="bg-purple-50 p-5 rounded-3xl border-2 border-purple-200 flex gap-3 items-start"><span class="text-3xl">🏥</span><div><h4 class="font-bold text-purple-800">Kesehatan & Ekonomi</h4><p class="text-sm font-semibold text-slate-600">Munculnya penyakit dan pekerjaan warga terhenti.</p></div></div>
+</div>
+
+<!-- E. Mitigasi -->
+<div id="materi-E" class="materi-panel hidden space-y-5">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+<div class="bg-sky-50 p-6 rounded-3xl border-2 border-sky-200">
+<span class="inline-block bg-skybrand text-white text-xs font-bold px-3 py-1 rounded-full mb-3">SEBELUM BENCANA</span>
+<ul class="space-y-2 text-sm sm:text-base font-semibold text-slate-700">
+<li>✅ Mengenali risiko bencana di lingkungan.</li>
+<li>✅ Menyiapkan tas siaga bencana.</li>
+<li>✅ Mengetahui jalur evakuasi & tempat aman.</li>
+<li>✅ Mengikuti simulasi bencana.</li>
+</ul>
+</div>
+<div class="bg-orange-50 p-6 rounded-3xl border-2 border-orange-200">
+<span class="inline-block bg-sunorange text-white text-xs font-bold px-3 py-1 rounded-full mb-3">SAAT BENCANA</span>
+<ul class="space-y-2 text-sm sm:text-base font-semibold text-slate-700">
+<li>⚡ Tetap tenang dan jangan panik.</li>
+<li>⚡ Ikuti arahan guru atau petugas.</li>
+<li>⚡ Lakukan penyelamatan sesuai jenis bencana.</li>
+<li>⚡ Jauhi benda & lokasi berbahaya.</li>
+</ul>
+</div>
+<div class="bg-emerald-50 p-6 rounded-3xl border-2 border-emerald-200">
+<span class="inline-block bg-leafgreen text-white text-xs font-bold px-3 py-1 rounded-full mb-3">SETELAH BENCANA</span>
+<ul class="space-y-2 text-sm sm:text-base font-semibold text-slate-700">
+<li>🤝 Jauhi bangunan yang rusak.</li>
+<li>🤝 Periksa kondisi diri dan orang sekitar.</li>
+<li>🤝 Ikuti informasi resmi petugas.</li>
+<li>🤝 Minta bantuan jika diperlukan.</li>
+</ul>
+</div>
+</div>
+<div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-4 font-bold text-amber-900 text-sm sm:text-base text-center">
+<i class="fa-solid fa-circle-info mr-1"></i> Ingat! Tindakan keselamatan dapat berbeda sesuai jenis bencana dan kondisi lingkungan setempat.
+</div>
+</div>
+
+<!-- Material Prev/Next Controls -->
+<div class="flex flex-wrap justify-between items-center gap-3 pt-6 mt-8 border-t-2 border-slate-100">
+<div class="flex flex-wrap gap-2">
+<button onclick="navigateTo('diagnostik')" class="btn-bounce px-5 py-2.5 rounded-2xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-sm sm:text-base shadow">
+<i class="fa-solid fa-arrow-left mr-1"></i> KEMBALI
+</button>
+<button onclick="stepMateri(-1)" class="btn-bounce px-5 py-2.5 rounded-2xl bg-sky-100 hover:bg-sky-200 text-navytitle font-bold text-sm sm:text-base">
+<i class="fa-solid fa-chevron-left mr-1"></i> Materi Sebelumnya
+</button>
+<button onclick="stepMateri(1)" class="btn-bounce px-5 py-2.5 rounded-2xl bg-sky-100 hover:bg-sky-200 text-navytitle font-bold text-sm sm:text-base">
+Materi Selanjutnya <i class="fa-solid fa-chevron-right ml-1"></i>
+</button>
+</div>
+<button onclick="navigateTo('menu-game')" class="btn-bounce px-7 py-3 rounded-2xl bg-gradient-to-r from-sunorange to-amber-500 text-white font-bold flex items-center gap-2 shadow-lg">
+LANJUT KE GAME <i class="fa-solid fa-gamepad"></i>
+</button>
+</div>
+</div>
+</section>
+
+<!-- =========================================================
+5. HALAMAN PILIHAN GAME / KUIS
+========================================================== -->
+<section id="page-menu-game" class="page-section">
+<div class="bg-white rounded-[2.2rem] card-depth border-4 border-sky-200 p-6 sm:p-10">
+<div class="text-center max-w-2xl mx-auto mb-5">
+<h2 class="text-3xl sm:text-4xl font-extrabold text-navytitle mb-1">ARENA PETUALANGAN SIAGA BENCANA</h2>
+<p class="text-slate-600 font-semibold">Pilih tantanganmu dan buktikan bahwa kamu anak yang tanggap bencana!</p>
+</div>
+
+<!-- Student Name -->
+<div class="max-w-md mx-auto bg-sky-50 border-2 border-sky-200 rounded-2xl p-3.5 mb-7 flex items-center gap-3">
+<i class="fa-solid fa-user-pen text-skybrand text-xl"></i>
+<input type="text" id="student-name-input" placeholder="Ketik Nama Lengkap Siswa di sini..."
+class="w-full bg-white px-4 py-2 rounded-xl border-2 border-sky-200 focus:outline-none focus:border-sunorange font-bold text-slate-700"
+oninput="saveStudentName(this.value)">
+</div>
+
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+<div class="bg-gradient-to-br from-sky-50 to-blue-100 rounded-3xl p-6 border-2 border-sky-300 shadow-md flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-start mb-3">
+<span class="text-5xl">🔎</span>
+<span id="status-game-1" class="text-xs font-bold px-3 py-1 rounded-full bg-white text-slate-500 border">Belum Selesai</span>
+</div>
+<h3 class="text-xl font-bold text-navytitle mb-1">GAME 1 – Tebak Gambar Bencana</h3>
+<p class="text-sm font-semibold text-slate-600 mb-4">Lihat ilustrasi fenomena alam lalu pilih nama bencana yang paling tepat!</p>
+</div>
+<button onclick="startGame(1)" class="btn-bounce w-full py-3 rounded-2xl bg-skybrand hover:bg-skydeep text-white font-bold shadow-lg">MULAI GAME</button>
+</div>
+<div class="bg-gradient-to-br from-emerald-50 to-teal-100 rounded-3xl p-6 border-2 border-emerald-300 shadow-md flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-start mb-3">
+<span class="text-5xl">⚖️</span>
+<span id="status-game-2" class="text-xs font-bold px-3 py-1 rounded-full bg-white text-slate-500 border">Belum Selesai</span>
+</div>
+<h3 class="text-xl font-bold text-leafdark mb-1">GAME 2 – Benar atau Salah</h3>
+<p class="text-sm font-semibold text-slate-600 mb-4">Tentukan apakah pernyataan tentang bencana alam benar atau salah!</p>
+</div>
+<button onclick="startGame(2)" class="btn-bounce w-full py-3 rounded-2xl bg-leafgreen hover:bg-leafdark text-white font-bold shadow-lg">MULAI GAME</button>
+</div>
+<div class="bg-gradient-to-br from-orange-50 to-amber-100 rounded-3xl p-6 border-2 border-orange-300 shadow-md flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-start mb-3">
+<span class="text-5xl">🦺</span>
+<span id="status-game-3" class="text-xs font-bold px-3 py-1 rounded-full bg-white text-slate-500 border">Belum Selesai</span>
+</div>
+<h3 class="text-xl font-bold text-sunorange mb-1">GAME 3 – Misi Penyelamatan</h3>
+<p class="text-sm font-semibold text-slate-600 mb-4">Pecahkan situasi darurat dan pilih tindakan penyelamatan paling tepat!</p>
+</div>
+<button onclick="startGame(3)" class="btn-bounce w-full py-3 rounded-2xl bg-sunorange hover:bg-orange-600 text-white font-bold shadow-lg">MULAI GAME</button>
+</div>
+<div class="bg-gradient-to-br from-purple-50 to-indigo-100 rounded-3xl p-6 border-2 border-purple-300 shadow-md flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-start mb-3">
+<span class="text-5xl">🗺️</span>
+<span id="status-game-4" class="text-xs font-bold px-3 py-1 rounded-full bg-white text-slate-500 border">Belum Selesai</span>
+</div>
+<h3 class="text-xl font-bold text-indigo-700 mb-1">GAME 4 – Petualangan Kuis</h3>
+<p class="text-sm font-semibold text-slate-600 mb-4">Kuis pilihan ganda dari tingkat mudah hingga menantang!</p>
+</div>
+<button onclick="startGame(4)" class="btn-bounce w-full py-3 rounded-2xl bg-indigo-500 hover:bg-indigo-600 text-white font-bold shadow-lg">MULAI GAME</button>
+</div>
+</div>
+
+<div class="flex flex-wrap justify-between gap-4 pt-6 mt-8 border-t-2 border-slate-100">
+<button onclick="navigateTo('materi')" class="btn-bounce px-6 py-3 rounded-2xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold flex items-center gap-2 shadow">
+<i class="fa-solid fa-arrow-left"></i> KEMBALI
+</button>
+<button onclick="navigateTo('hasil')" class="btn-bounce px-8 py-3 rounded-2xl bg-gradient-to-r from-leafgreen to-emerald-600 text-white font-bold flex items-center gap-2 shadow-lg">
+LIHAT HASIL NILAI <i class="fa-solid fa-trophy"></i>
+</button>
+</div>
+</div>
+</section>
+
+<!-- =========================================================
+ACTIVE GAME ARENA
+========================================================== -->
+<section id="page-play-game" class="page-section">
+<div class="bg-white rounded-[2.2rem] card-depth border-4 border-sky-200 p-6 sm:p-8">
+<div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-4 border-b-2 border-slate-100">
+<div>
+<h2 id="active-game-title" class="text-xl sm:text-2xl font-bold text-navytitle">Game</h2>
+<p id="active-game-counter" class="text-sm font-bold text-slate-500">Soal 1 dari 10</p>
+</div>
+<div class="flex items-center gap-3">
+<div class="bg-amber-100 text-amber-800 border-2 border-amber-300 px-4 py-1.5 rounded-full font-bold text-sm sm:text-base">
+Skor: <span id="active-game-score">0</span>
+</div>
+<button onclick="navigateTo('menu-game')" class="px-4 py-1.5 rounded-full bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-sm">
+<i class="fa-solid fa-arrow-left mr-1"></i> Menu Game
+</button>
+</div>
+</div>
+
+<!-- Progress Bar -->
+<div class="w-full h-3 bg-sky-100 rounded-full overflow-hidden mb-5">
+<div id="game-progress-bar" class="h-full bg-gradient-to-r from-skybrand to-leafgreen transition-all duration-300" style="width: 10%;"></div>
+</div>
+
+<div id="active-game-visual" class="hidden text-center mb-5 bg-sky-50 rounded-3xl p-5 border-2 border-sky-100 max-w-md mx-auto"></div>
+<p id="active-game-question" class="text-lg sm:text-2xl font-bold text-navytitle leading-relaxed text-center mb-6"></p>
+<div id="active-game-options" class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-3xl mx-auto"></div>
+<div id="active-game-feedback" class="hidden max-w-3xl mx-auto mt-6 p-4 rounded-2xl border-2 font-bold text-sm sm:text-base"></div>
+<div class="mt-6 flex justify-center">
+<button id="active-game-next" onclick="nextGameQuestion()" class="hidden btn-bounce px-8 py-3 rounded-2xl bg-skybrand hover:bg-skydeep text-white font-bold text-lg shadow-lg">Lanjut</button>
+</div>
+
+<div id="active-game-complete" class="hidden text-center py-6">
+<div class="text-6xl mb-2">🏆⭐</div>
+<h3 class="text-2xl sm:text-3xl font-bold text-leafdark mb-2">Luar Biasa! Game Selesai!</h3>
+<p class="text-slate-600 font-semibold mb-4">Skor kamu pada game ini:</p>
+<div class="inline-block bg-emerald-50 border-4 border-leafgreen px-8 py-4 rounded-3xl mb-6">
+<span id="complete-game-score" class="text-5xl font-display font-bold text-leafgreen">0</span>
+<span class="text-2xl font-bold text-slate-400"> / 100</span>
+</div>
+<div class="flex flex-wrap justify-center gap-3">
+<button onclick="restartCurrentGame()" class="btn-bounce px-6 py-3 rounded-2xl bg-amber-400 hover:bg-amber-500 text-slate-900 font-bold shadow">ULANGI GAME</button>
+<button onclick="navigateTo('menu-game')" class="btn-bounce px-6 py-3 rounded-2xl bg-skybrand hover:bg-skydeep text-white font-bold shadow">KEMBALI KE MENU GAME</button>
+<button onclick="navigateTo('hasil')" class="btn-bounce px-6 py-3 rounded-2xl bg-leafgreen hover:bg-leafdark text-white font-bold shadow">LIHAT REKAP NILAI</button>
+</div>
+</div>
+</div>
+</section>
+
+<!-- =========================================================
+6. HALAMAN HASIL DAN REKAPITULASI NILAI SISWA
+========================================================== -->
+<section id="page-hasil" class="page-section">
+<div class="print-card bg-white rounded-[2.2rem] card-depth border-4 border-sky-200 p-6 sm:p-10">
+<div class="flex flex-wrap items-center justify-between gap-4 mb-6 pb-4 border-b-2 border-slate-100">
+<div class="flex items-center gap-4">
+<div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-400 to-sunorange text-white flex items-center justify-center shadow-lg text-2xl">
+<i class="fa-solid fa-trophy"></i>
+</div>
+<div>
+<h2 class="text-2xl sm:text-3xl font-bold text-navytitle">Laporan Pencapaian Siswa</h2>
+<p class="text-slate-500 font-semibold">Rekap otomatis dari game yang telah diselesaikan</p>
+</div>
+</div>
+<div class="text-right">
+<p class="text-xs font-bold text-slate-400 uppercase">Nama Siswa</p>
+<p id="recap-student-name" class="text-lg font-bold text-sunorange">Siswa Hebat</p>
+</div>
+</div>
+
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+<div class="bg-sky-50 p-4 rounded-2xl border-2 border-sky-200 text-center">
+<p class="text-xs font-bold text-sky-700 uppercase">Game Selesai</p>
+<p id="recap-games-done" class="text-3xl font-display font-bold text-navytitle mt-1">0 / 4</p>
+</div>
+<div class="bg-emerald-50 p-4 rounded-2xl border-2 border-emerald-200 text-center">
+<p class="text-xs font-bold text-emerald-700 uppercase">Jawaban Benar</p>
+<p id="recap-correct" class="text-3xl font-display font-bold text-leafgreen mt-1">0</p>
+</div>
+<div class="bg-rose-50 p-4 rounded-2xl border-2 border-rose-200 text-center">
+<p class="text-xs font-bold text-rose-700 uppercase">Jawaban Salah</p>
+<p id="recap-wrong" class="text-3xl font-display font-bold text-rose-600 mt-1">0</p>
+</div>
+<div class="bg-amber-50 p-4 rounded-2xl border-2 border-amber-200 text-center">
+<p class="text-xs font-bold text-amber-700 uppercase">Total Poin</p>
+<p id="recap-points" class="text-3xl font-display font-bold text-sunorange mt-1">0</p>
+</div>
+</div>
+
+<!-- Score Chart Per Game -->
+<div class="bg-slate-50 rounded-3xl p-5 border-2 border-slate-200 mb-6">
+<h3 class="font-bold text-navytitle mb-3"><i class="fa-solid fa-chart-simple text-skybrand mr-2"></i>Grafik Skor Setiap Game</h3>
+<div id="recap-chart" class="space-y-3"></div>
+</div>
+
+<div class="bg-gradient-to-r from-skybrand to-leafgreen rounded-3xl p-6 sm:p-8 text-white text-center shadow-lg mb-6">
+<p class="text-sm sm:text-base font-bold uppercase tracking-wider opacity-90">Nilai Akhir (Skala 0 – 100)</p>
+<p id="recap-final-grade" class="text-6xl font-display font-bold my-2">0</p>
+<p id="recap-percentage" class="text-sm font-bold opacity-90 mb-3">Persentase Keberhasilan: 0%</p>
+<span id="recap-category" class="inline-block bg-white text-navytitle font-bold px-6 py-2 rounded-full shadow text-base sm:text-lg">Nilai Belum Tersedia</span>
+</div>
+
+<div class="flex flex-wrap justify-center gap-3 no-print">
+<button onclick="window.print()" class="btn-bounce px-6 py-3 rounded-2xl bg-skybrand hover:bg-skydeep text-white font-bold shadow"><i class="fa-solid fa-print mr-1"></i> CETAK HASIL</button>
+<button onclick="openConfirmModal()" class="btn-bounce px-6 py-3 rounded-2xl bg-sunorange hover:bg-orange-600 text-white font-bold shadow"><i class="fa-solid fa-rotate-right mr-1"></i> ULANGI PEMBELAJARAN</button>
+<button onclick="navigateTo('menu-game')" class="btn-bounce px-6 py-3 rounded-2xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold shadow"><i class="fa-solid fa-gamepad mr-1"></i> KEMBALI KE MENU GAME</button>
+<button onclick="navigateTo('profil')" class="btn-bounce px-6 py-3 rounded-2xl bg-leafgreen hover:bg-leafdark text-white font-bold shadow"><i class="fa-solid fa-user-graduate mr-1"></i> LIHAT PROFIL PENGEMBANG</button>
+</div>
+</div>
+</section>
+
+<!-- =========================================================
+7. HALAMAN PROFIL PENGEMBANG
+========================================================== -->
+<section id="page-profil" class="page-section">
+<div class="bg-gradient-to-br from-sky-50 via-white to-emerald-50 rounded-[2.2rem] card-depth border-4 border-sky-200 p-6 sm:p-10 max-w-3xl mx-auto text-center">
+<h2 class="text-2xl sm:text-4xl font-bold text-navytitle mb-6">
+<i class="fa-solid fa-user-graduate text-sunorange mr-2"></i>Profil Pengembang
+</h2>
+
+<div class="relative inline-block mb-6">
+<div class="w-40 h-40 sm:w-48 sm:h-48 rounded-full overflow-hidden border-4 border-skybrand shadow-xl mx-auto bg-sky-100">
+<img src="WhatsApp Image 2026-12-19 at 20.08.53_2.jpeg" alt="Foto Profil Ni Putu Mirah Dewanti"
+class="w-full h-full object-cover object-top"
+onerror="this.onerror=null; this.src='https://placehold.co/300x300/0EA5E9/FFFFFF?text=Mirah+Dewanti';">
+</div>
+<div class="absolute -bottom-2 -right-2 bg-sunorange text-white w-11 h-11 rounded-full flex items-center justify-center border-4 border-white shadow">
+<i class="fa-solid fa-star"></i>
+</div>
+</div>
+
+<div class="bg-white rounded-3xl p-6 border-2 border-sky-200 text-left max-w-md mx-auto space-y-3 mb-6 shadow-sm">
+<div class="flex items-center gap-3"><span class="w-9 h-9 rounded-xl bg-skybrand text-white flex items-center justify-center"><i class="fa-solid fa-user"></i></span><div><p class="text-xs font-bold text-slate-400">Nama</p><p class="font-bold text-slate-800">Ni Putu Mirah Dewanti</p></div></div>
+<div class="flex items-center gap-3"><span class="w-9 h-9 rounded-xl bg-leafgreen text-white flex items-center justify-center"><i class="fa-solid fa-id-card"></i></span><div><p class="text-xs font-bold text-slate-400">NIM</p><p class="font-bold text-slate-800">2411031311</p></div></div>
+<div class="flex items-center gap-3"><span class="w-9 h-9 rounded-xl bg-sunorange text-white flex items-center justify-center"><i class="fa-solid fa-book"></i></span><div><p class="text-xs font-bold text-slate-400">Program Studi</p><p class="font-bold text-slate-800">Pendidikan Guru Sekolah Dasar (PGSD)</p></div></div>
+<div class="flex items-center gap-3"><span class="w-9 h-9 rounded-xl bg-indigo-500 text-white flex items-center justify-center"><i class="fa-solid fa-building-columns"></i></span><div><p class="text-xs font-bold text-slate-400">Universitas</p><p class="font-bold text-slate-800">Universitas Pendidikan Ganesha (UNDIKSHA)</p></div></div>
+</div>
+
+<blockquote class="bg-gradient-to-r from-emerald-50 to-sky-50 rounded-2xl p-5 border-2 border-emerald-200 italic font-bold text-slate-700 text-base sm:text-lg mb-6">
+"Belajar mengenal alam, memahami bencana, dan menjadi generasi yang tanggap serta peduli terhadap lingkungan."
+</blockquote>
+
+<button onclick="navigateTo('cover')" class="btn-bounce px-8 py-3 rounded-2xl bg-skybrand hover:bg-skydeep text-white font-bold shadow-lg">
+<i class="fa-solid fa-house mr-2"></i> KEMBALI KE BERANDA
+</button>
+</div>
+</section>
+
+</main>
+
+<script>
+// --- State with localStorage persistence ---
+const STORAGE_KEY = 'mpi_bencana_alam_v2';
+let state = {
+studentName: '',
+completedGames: {},
+activeGameId: null,
+activeQuestionIndex: 0,
+activeScore: 0,
+activeCorrect: 0,
+activeWrong: 0,
+answeredCurrent: false,
+diagIndex: 0,
+diagCorrect: 0,
+diagAnswered: false,
+currentMateriTab: 'A'
+};
+
+function loadState() {
+try {
+const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+if (saved) {
+state.studentName = saved.studentName || '';
+state.completedGames = saved.completedGames || {};
+const inp = document.getElementById('student-name-input');
+if (inp) inp.value = state.studentName;
+}
+} catch (e) {}
+}
+
+function persistState() {
+try {
+localStorage.setItem(STORAGE_KEY, JSON.stringify({
+studentName: state.studentName,
+completedGames: state.completedGames
+}));
+} catch (e) {}
+}
+
+function navigateTo(pageId) {
+document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
+const t = document.getElementById('page-' + pageId);
+if (t) t.classList.add('active');
+document.getElementById('top-nav').classList.toggle('hidden', pageId === 'cover');
+document.querySelectorAll('.nav-pill').forEach(p => {
+const active = p.dataset.target === pageId;
+p.className = active
+? 'nav-pill px-2.5 py-1.5 rounded-full text-xs sm:text-sm font-bold transition bg-skybrand text-white shadow'
+: 'nav-pill px-2.5 py-1.5 rounded-full text-xs sm:text-sm font-bold transition bg-slate-100 hover:bg-sky-100 text-slate-700';
+});
+if (pageId === 'hasil') renderRecap();
+if (pageId === 'menu-game') updateGameStatuses();
+window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function showToast(msg, icon = 'fa-circle-info') {
+const box = document.getElementById('toast-box');
+document.getElementById('toast-text').textContent = msg;
+document.getElementById('toast-icon').className = `fa-solid ${icon} text-sunyellow`;
+box.classList.remove('hidden');
+box.classList.add('flex');
+setTimeout(() => { box.classList.add('hidden'); box.classList.remove('flex'); }, 2500);
+}
+
+function saveStudentName(val) {
+state.studentName = val.trim();
+persistState();
+}
+
+// --- 9 Unique SVG Disasters ---
+const disasterList = [
+{
+name: 'Gempa Bumi',
+desc: 'Getaran atau guncangan di permukaan bumi.',
+cause: 'Pergeseran lempeng bumi di dalam tanah.',
+impact: 'Bangunan retak/roboh dan jalan rusak.',
+fact: 'Alat pencatat getaran gempa disebut seismograf.',
+svg: `<svg viewBox="0 0 240 120" class="w-full h-full"><rect width="240" height="120" fill="#FEF3C7"/><rect y="85" width="240" height="35" fill="#10B981"/><polygon points="85,85 120,45 155,85" fill="#F97316"/><rect x="95" y="65" width="50" height="20" fill="#FFF"/><polyline points="118,85 130,98 115,108 135,120" fill="none" stroke="#78350F" stroke-width="5"/></svg>`
+},
+{
+name: 'Tsunami',
+desc: 'Gelombang laut sangat besar yang menuju daratan.',
+cause: 'Gempa bumi besar di dasar laut.',
+impact: 'Kerusakan berat di kawasan pesisir pantai.',
+fact: 'Air laut sering surut jauh secara tiba-tiba sebelum tsunami datang.',
+svg: `<svg viewBox="0 0 240 120" class="w-full h-full"><rect width="240" height="120" fill="#E0F2FE"/><path d="M0,100 Q80,15 170,35 Q125,65 190,85 L240,120 L0,120 Z" fill="#0284C7"/><path d="M168,36 Q150,55 166,70" stroke="#FFF" stroke-width="6" fill="none" stroke-linecap="round"/></svg>`
+},
+{
+name: 'Gunung Meletus',
+desc: 'Keluarnya magma, abu vulkanik, dan gas panas dari gunung.',
+cause: 'Tekanan tinggi magma di dalam perut bumi.',
+impact: 'Hujan abu mengganggu napas dan tanaman.',
+fact: 'Setelah lama, abu vulkanik justru bisa menyuburkan tanah.',
+svg: `<svg viewBox="0 0 240 120" class="w-full h-full"><rect width="240" height="120" fill="#FFEDD5"/><polygon points="55,115 120,30 185,115" fill="#475569"/><polygon points="103,52 120,30 137,52" fill="#F97316"/><circle cx="120" cy="18" r="14" fill="#94A3B8"/></svg>`
+},
+{
+name: 'Banjir',
+desc: 'Tergenanginya daratan oleh air hujan atau luapan sungai.',
+cause: 'Hujan deras dan saluran air tersumbat sampah.',
+impact: 'Rumah terendam, aktivitas belajar terganggu.',
+fact: 'Menjaga kebersihan selokan membantu mencegah banjir.',
+svg: `<svg viewBox="0 0 240 120" class="w-full h-full"><rect width="240" height="120" fill="#DBEAFE"/><rect x="85" y="45" width="70" height="45" fill="#FFF" stroke="#334155" stroke-width="2"/><polygon points="75,45 120,18 165,45" fill="#EF4444"/><rect y="75" width="240" height="45" fill="#0EA5E9" opacity="0.88"/></svg>`
+},
+{
+name: 'Tanah Longsor',
+desc: 'Pergerakan massa tanah atau batu menuruni lereng curam.',
+cause: 'Hujan deras dan kurangnya pohon penahan tanah.',
+impact: 'Menutup jalan dan merusak rumah di bawah bukit.',
+fact: 'Akar pohon kuat mencengkeram tanah agar tidak longsor.',
+svg: `<svg viewBox="0 0 240 120" class="w-full h-full"><rect width="240" height="120" fill="#ECFDF5"/><polygon points="0,120 0,20 190,120" fill="#78350F"/><circle cx="115" cy="80" r="10" fill="#475569"/><circle cx="145" cy="98" r="12" fill="#334155"/></svg>`
+},
+{
+name: 'Kekeringan',
+desc: 'Kekurangan air dalam waktu lama akibat kemarau panjang.',
+cause: 'Kurangnya curah hujan dalam jangka panjang.',
+impact: 'Tanah retak, tanaman layu, air bersih sulit.',
+fact: 'Menghemat air sejak dini membantu menghadapi musim kemarau.',
+svg: `<svg viewBox="0 0 240 120" class="w-full h-full"><rect width="240" height="120" fill="#FEF9C3"/><circle cx="185" cy="30" r="20" fill="#F59E0B"/><rect y="78" width="240" height="42" fill="#B45309"/><polyline points="40,78 55,95 45,120" stroke="#451A03" stroke-width="3" fill="none"/></svg>`
+},
+{
+name: 'Angin Puting Beliung',
+desc: 'Angin kencang yang berputar seperti corong.',
+cause: 'Perbedaan tekanan udara yang ekstrem.',
+impact: 'Atap rumah beterbangan dan pohon tumbang.',
+fact: 'Saat angin kencang, berlindunglah di bangunan kokoh jauh dari kaca.',
+svg: `<svg viewBox="0 0 240 120" class="w-full h-full"><rect width="240" height="120" fill="#E2E8F0"/><path d="M85,20 L155,20 L132,105 L108,105 Z" fill="#64748B"/><line x1="80" y1="40" x2="160" y2="40" stroke="#CBD5E1" stroke-width="3"/></svg>`
+},
+{
+name: 'Gelombang Pasang',
+desc: 'Naiknya air laut secara tinggi akibat angin kencang di laut.',
+cause: 'Cuaca buruk dan angin kencang di perairan.',
+impact: 'Air laut meluap ke daratan pesisir pantai.',
+fact: 'Nelayan biasanya menunda melaut saat gelombang pasang tinggi.',
+svg: `<svg viewBox="0 0 240 120" class="w-full h-full"><rect width="240" height="120" fill="#CFFAFE"/><path d="M0,75 Q60,40 120,75 T240,75 L240,120 L0,120 Z" fill="#0891B2"/></svg>`
+},
+{
+name: 'Kebakaran Hutan Alami',
+desc: 'Terbakarnya hutan karena suhu ekstrem atau sambaran petir.',
+cause: 'Musim kemarau panjang dan sambaran petir.',
+impact: 'Kabut asap tebal dan hewan kehilangan habitat.',
+fact: 'Menjaga kelestarian hutan membantu menjaga udara tetap bersih.',
+svg: `<svg viewBox="0 0 240 120" class="w-full h-full"><rect width="240" height="120" fill="#FFE4E6"/><rect x="55" y="65" width="14" height="50" fill="#78350F"/><circle cx="62" cy="52" r="24" fill="#15803D"/><path d="M120,110 Q100,70 125,45 Q138,65 150,55 Q165,80 140,110 Z" fill="#F97316"/></svg>`
+}
+];
+
+function renderDisasters() {
+const grid = document.getElementById('disaster-grid');
+grid.innerHTML = disasterList.map((d, i) => `
+<button onclick="openDisasterModal(${i})" class="text-left bg-white rounded-3xl p-4 border-2 border-slate-100 hover:border-skybrand shadow-sm hover:shadow-lg transition btn-bounce">
+<div class="w-full h-28 rounded-2xl overflow-hidden mb-3 border border-slate-100">${d.svg}</div>
+<h4 class="font-bold text-lg text-navytitle mb-1">${i + 1}. ${d.name}</h4>
+<p class="text-xs sm:text-sm font-semibold text-slate-600 line-clamp-2">${d.desc}</p>
+<span class="inline-block mt-2 text-xs font-bold text-sunorange">Klik untuk detail <i class="fa-solid fa-arrow-right ml-1"></i></span>
+</button>
+`).join('');
+}
+
+function openDisasterModal(idx) {
+const d = disasterList[idx];
+document.getElementById('dm-svg').innerHTML = d.svg;
+document.getElementById('dm-title').textContent = d.name;
+document.getElementById('dm-desc').textContent = d.desc;
+document.getElementById('dm-cause').textContent = d.cause;
+document.getElementById('dm-impact').textContent = d.impact;
+document.getElementById('dm-fact').textContent = d.fact;
+const modal = document.getElementById('disaster-modal');
+modal.classList.remove('hidden');
+modal.classList.add('flex');
+}
+
+function closeDisasterModal() {
+const modal = document.getElementById('disaster-modal');
+modal.classList.add('hidden');
+modal.classList.remove('flex');
+}
+
+const materiOrder = ['A', 'B', 'C', 'D', 'E'];
+function switchMateriTab(tab) {
+state.currentMateriTab = tab;
+document.querySelectorAll('.materi-panel').forEach(p => p.classList.add('hidden'));
+document.getElementById('materi-' + tab).classList.remove('hidden');
+document.querySelectorAll('.materi-tab').forEach(btn => {
+btn.className = btn.dataset.tab === tab
+? 'materi-tab px-4 py-2.5 rounded-2xl font-bold text-sm sm:text-base transition bg-skybrand text-white shadow'
+: 'materi-tab px-4 py-2.5 rounded-2xl font-bold text-sm sm:text-base transition bg-slate-100 text-slate-700 hover:bg-sky-100';
+});
+}
+function stepMateri(dir) {
+let idx = materiOrder.indexOf(state.currentMateriTab) + dir;
+if (idx < 0) idx = 0;
+if (idx >= materiOrder.length) idx = materiOrder.length - 1;
+switchMateriTab(materiOrder[idx]);
+}
+
+// --- Diagnostic Assessment (5 Questions) ---
+const diagQuestions = [
+{ q: 'Getaran atau guncangan yang terjadi di permukaan bumi disebut...', opts: ['Banjir', 'Gempa Bumi', 'Kekeringan', 'Puting Beliung'], ans: 1, exp: 'Gempa bumi terjadi akibat pergeseran lempeng di dalam bumi.' },
+{ q: 'Tergenanginya daratan karena hujan deras atau sungai meluap disebut...', opts: ['Tsunami', 'Gunung Meletus', 'Banjir', 'Kekeringan'], ans: 2, exp: 'Banjir dapat diperparah oleh sampah yang menyumbat sungai.' },
+{ q: 'Keluarnya magma, batu panas, dan abu dari kawah gunung disebut...', opts: ['Gunung Meletus', 'Tanah Longsor', 'Gelombang Pasang', 'Kekeringan'], ans: 0, exp: 'Aktivitas magma menyebabkan gunung meletus.' },
+{ q: 'Gelombang laut besar yang dipicu oleh gempa di dasar laut adalah...', opts: ['Banjir', 'Tsunami', 'Kekeringan', 'Longsor'], ans: 1, exp: 'Tsunami biasanya diawali surutnya air laut secara tiba-tiba.' },
+{ q: 'Saat terjadi gempa bumi di dalam kelas, tindakan awal yang tepat adalah...', opts: ['Berlari ke atap', 'Berlindung di bawah meja kuat', 'Dekat jendela kaca', 'Naik lift'], ans: 1, exp: 'Berlindung di bawah meja kuat melindungi kepala dari benda jatuh.' }
+];
+
+function renderDiagQuestion() {
+const q = diagQuestions[state.diagIndex];
+state.diagAnswered = false;
+document.getElementById('diag-progress-badge').textContent = `Soal ${state.diagIndex + 1} / 5`;
+document.getElementById('diag-progress-bar').style.width = `${(state.diagIndex + 1) * 20}%`;
+document.getElementById('diag-question-text').textContent = q.q;
+document.getElementById('diag-feedback').classList.add('hidden');
+document.getElementById('diag-next-btn').classList.add('hidden');
+const labels = ['A', 'B', 'C', 'D'];
+document.getElementById('diag-options').innerHTML = q.opts.map((opt, idx) => `
+<button onclick="answerDiag(${idx})" class="diag-opt text-left p-4 rounded-2xl bg-white border-2 border-slate-200 hover:border-skybrand font-bold text-slate-700 transition flex items-center gap-3">
+<span class="w-8 h-8 rounded-full bg-sky-100 text-navytitle flex items-center justify-center flex-shrink-0">${labels[idx]}</span>
+<span>${opt}</span>
+</button>
+`).join('');
+}
+
+function answerDiag(idx) {
+if (state.diagAnswered) return;
+state.diagAnswered = true;
+const q = diagQuestions[state.diagIndex];
+document.querySelectorAll('.diag-opt').forEach((b, i) => {
+if (i === q.ans) b.classList.add('border-leafgreen', 'bg-emerald-50');
+else if (i === idx) b.classList.add('border-rose-500', 'bg-rose-50');
+});
+const fb = document.getElementById('diag-feedback');
+fb.classList.remove('hidden');
+if (idx === q.ans) {
+state.diagCorrect++;
+fb.className = 'mt-5 p-4 rounded-2xl font-bold text-sm sm:text-base border-2 bg-emerald-50 border-leafgreen text-emerald-800';
+fb.innerHTML = `🎉 Benar! <span class="font-semibold">${q.exp}</span>`;
+} else {
+fb.className = 'mt-5 p-4 rounded-2xl font-bold text-sm sm:text-base border-2 bg-rose-50 border-rose-400 text-rose-800';
+fb.innerHTML = `😊 Belum tepat. Jawaban benar: <b>${q.opts[q.ans]}</b>. <span class="font-semibold">${q.exp}</span>`;
+}
+const nextBtn = document.getElementById('diag-next-btn');
+nextBtn.classList.remove('hidden');
+nextBtn.textContent = state.diagIndex === 4 ? 'Lihat Skor Awal' : 'Soal Berikutnya';
+}
+
+function nextDiagQuestion() {
+if (state.diagIndex < 4) {
+state.diagIndex++;
+renderDiagQuestion();
+} else {
+const score = state.diagCorrect * 20;
+document.getElementById('diag-quiz-area').classList.add('hidden');
+document.getElementById('diag-result-area').classList.remove('hidden');
+document.getElementById('diag-final-score').textContent = score;
+document.getElementById('diag-final-msg').textContent = score >= 80
+? 'Hebat! Pengetahuan awalmu sangat bagus. Yuk lanjut ke Materi!'
+: 'Semangat belajar! Ayo jelajahi halaman Materi agar makin paham.';
+}
+}
+
+function resetDiagnostik() {
+state.diagIndex = 0;
+state.diagCorrect = 0;
+document.getElementById('diag-result-area').classList.add('hidden');
+document.getElementById('diag-quiz-area').classList.remove('hidden');
+renderDiagQuestion();
+}
+
+// --- 4 Games Data (10 Unique Questions Each) ---
+const gamesData = {
+1: {
+title: 'GAME 1 – Tebak Gambar Bencana',
+questions: [
+{ svgIdx: 2, q: 'Lihat gambar! Bencana alam apakah ini?', opts: ['Banjir', 'Gunung Meletus', 'Tsunami', 'Kekeringan'], ans: 1, exp: 'Gunung meletus mengeluarkan magma, abu, dan gas panas.' },
+{ svgIdx: 1, q: 'Gelombang laut besar yang mendekati daratan ini disebut?', opts: ['Tsunami', 'Tanah Longsor', 'Angin Puting Beliung', 'Gempa Bumi'], ans: 0, exp: 'Tsunami dipicu oleh gempa besar di dasar laut.' },
+{ svgIdx: 3, q: 'Rumah dan jalan tergenang air. Bencana apakah ini?', opts: ['Kekeringan', 'Kebakaran Hutan', 'Banjir', 'Gunung Meletus'], ans: 2, exp: 'Banjir terjadi saat daratan tergenang air hujan/sungai meluap.' },
+{ svgIdx: 6, q: 'Angin berputar kencang berbentuk corong disebut?', opts: ['Gelombang Pasang', 'Angin Puting Beliung', 'Gempa Bumi', 'Banjir'], ans: 1, exp: 'Angin puting beliung terjadi akibat perbedaan tekanan udara.' },
+{ svgIdx: 4, q: 'Tanah dan batu meluncur dari bukit curam disebut?', opts: ['Tanah Longsor', 'Tsunami', 'Kekeringan', 'Banjir'], ans: 0, exp: 'Tanah longsor sering terjadi di lereng tanpa pepohonan.' },
+{ svgIdx: 5, q: 'Tanah retak dan kering karena kemarau panjang disebut?', opts: ['Banjir', 'Gempa Bumi', 'Kekeringan', 'Tsunami'], ans: 2, exp: 'Kekeringan membuat masyarakat kekurangan air bersih.' },
+{ svgIdx: 0, q: 'Permukaan tanah dan rumah berguncang keras disebut?', opts: ['Gempa Bumi', 'Gunung Meletus', 'Kebakaran Hutan', 'Banjir'], ans: 0, exp: 'Gempa bumi disebabkan pergeseran lempeng bumi.' },
+{ svgIdx: 8, q: 'Hutan terbakar akibat sambaran petir dan suhu panas disebut?', opts: ['Tanah Longsor', 'Kebakaran Hutan Alami', 'Tsunami', 'Kekeringan'], ans: 1, exp: 'Kebakaran hutan alami bisa dipicu cuaca ekstrem.' },
+{ svgIdx: 7, q: 'Air laut naik tinggi saat badai di laut disebut?', opts: ['Gelombang Pasang', 'Gempa Bumi', 'Gunung Meletus', 'Longsor'], ans: 0, exp: 'Gelombang pasang terjadi karena angin kencang di laut.' },
+{ svgIdx: 2, q: 'Saat bencana pada gambar terjadi, kita wajib memakai masker agar terhindar dari...', opts: ['Abu Vulkanik', 'Air Laut', 'Hujan Es', 'Salju'], ans: 0, exp: 'Abu vulkanik berbahaya bagi pernapasan dan mata.' }
+]
+},
+2: {
+title: 'GAME 2 – Benar atau Salah',
+questions: [
+{ q: 'Membuang sampah ke sungai dapat menyebabkan banjir.', opts: ['BENAR', 'SALAH'], ans: 0, exp: 'Benar! Sampah menyumbat aliran sungai sehingga air meluap.' },
+{ q: 'Saat terjadi gempa bumi, kita harus naik lift agar cepat keluar.', opts: ['BENAR', 'SALAH'], ans: 1, exp: 'Salah! Saat gempa gunakan tangga darurat, jangan lift.' },
+{ q: 'Menanam pohon di lereng bukit dapat mencegah tanah longsor.', opts: ['BENAR', 'SALAH'], ans: 0, exp: 'Benar! Akar pohon menahan struktur tanah.' },
+{ q: 'Tsunami sering diawali surutnya air laut secara tiba-tiba.', opts: ['BENAR', 'SALAH'], ans: 0, exp: 'Benar! Jika air laut surut jauh, segera lari ke tempat tinggi.' },
+{ q: 'Abu vulkanik dari gunung meletus aman dihirup tanpa masker.', opts: ['BENAR', 'SALAH'], ans: 1, exp: 'Salah! Abu vulkanik mengganggu pernapasan.' },
+{ q: 'Tas siaga bencana berisi obat, senter, dan air minum.', opts: ['BENAR', 'SALAH'], ans: 0, exp: 'Benar! Perlengkapan ini sangat penting saat darurat.' },
+{ q: 'Angin puting beliung terjadi karena air sungai meluap.', opts: ['BENAR', 'SALAH'], ans: 1, exp: 'Salah! Puting beliung terjadi karena perbedaan tekanan udara.' },
+{ q: 'Saat di luar rumah ketika gempa, jauhi tiang listrik.', opts: ['BENAR', 'SALAH'], ans: 0, exp: 'Benar! Agar tidak tertimpa tiang atau kabel.' },
+{ q: 'Kekeringan terjadi saat curah hujan sangat tinggi.', opts: ['BENAR', 'SALAH'], ans: 1, exp: 'Salah! Kekeringan terjadi saat kemarau panjang.' },
+{ q: 'Tetap tenang membantu kita menyelamatkan diri dengan aman.', opts: ['BENAR', 'SALAH'], ans: 0, exp: 'Benar! Tenang membuat kita berpikir jernih.' }
+]
+},
+3: {
+title: 'GAME 3 – Misi Penyelamatan',
+questions: [
+{ q: 'Saat belajar di kelas, tiba-tiba terjadi gempa bumi. Tindakanmu?', opts: ['Lompat dari jendela', 'Berlindung di bawah meja kuat', 'Dekat rak buku', 'Berteriak panik'], ans: 1, exp: 'Meja kuat melindungi kepala dari benda jatuh.' },
+{ q: 'Air laut di pantai tiba-tiba surut jauh setelah gempa besar. Tindakanmu?', opts: ['Mencari ikan', 'Berfoto di pantai', 'Segera lari ke tempat tinggi', 'Berenang'], ans: 2, exp: 'Itu tanda tsunami! Segera menuju dataran tinggi.' },
+{ q: 'Air banjir mulai masuk rumah. Apa yang harus dilakukan?', opts: ['Main dekat stopkontak', 'Matikan listrik & pindah ke tempat tinggi', 'Tidur di lantai', 'Buka semua pintu'], ans: 1, exp: 'Mematikan listrik mencegah tersengat arus listrik.' },
+{ q: 'Gunung meletus dan turun hujan abu. Apa yang dipakai?', opts: ['Kacamata renang saja', 'Masker & pelindung mata', 'Topi kertas', 'Tidak pakai apa-apa'], ans: 1, exp: 'Masker melindungi saluran pernapasan.' },
+{ q: 'Saat angin puting beliung di sekolah, kamu di halaman. Tindakanmu?', opts: ['Berteduh di bawah pohon besar', 'Masuk bangunan kokoh jauh dari kaca', 'Berdiri di lapangan', 'Pegang tiang bendera'], ans: 1, exp: 'Pohon bisa tumbang saat angin kencang.' },
+{ q: 'Ada tanda tanah retak di bukit saat hujan deras. Tindakanmu?', opts: ['Lihat dari dekat', 'Menjauh & lapor orang dewasa', 'Main di bawah bukit', 'Diam saja'], ans: 1, exp: 'Retakan tanah adalah tanda awal tanah longsor.' },
+{ q: 'Setelah gempa berhenti, di mana kamu harus berkumpul?', opts: ['Kelas yang retak', 'Titik kumpul lapangan terbuka', 'Dekat tembok tinggi', 'Bawah jembatan'], ans: 1, exp: 'Lapangan terbuka adalah titik kumpul paling aman.' },
+{ q: 'Temanmu panik saat evakuasi. Apa yang kamu lakukan?', opts: ['Meninggalkannya', 'Menenangkan & mengajak jalan bersama', 'Ikut berteriak', 'Menertawakan'], ans: 1, exp: 'Saling membantu membuat evakuasi aman.' },
+{ q: 'Terjadi kekeringan panjang. Bagaimana menghemat air?', opts: ['Biarkan keran terbuka', 'Gunakan air secukupnya', 'Siram jalan setiap jam', 'Mandi lama-lama'], ans: 1, exp: 'Hemat air menjaga ketersediaan air.' },
+{ q: 'Saluran air di sekolah tersumbat sampah. Tindakanmu?', opts: ['Buang sampah lagi', 'Ajak teman membersihkannya bersama', 'Tunggu banjir', 'Biarkan saja'], ans: 1, exp: 'Saluran bersih mencegah banjir.' }
+]
+},
+4: {
+title: 'GAME 4 – Petualangan Kuis Bencana Alam',
+questions: [
+{ q: 'Peristiwa alam yang menimbulkan kerusakan dan kerugian disebut...', opts: ['Cuaca', 'Bencana alam', 'Musim', 'Gerhana'], ans: 1, exp: 'Bencana alam merugikan manusia dan lingkungan.' },
+{ q: 'Gempa bumi di dasar laut dapat memicu...', opts: ['Kekeringan', 'Tsunami', 'Puting beliung', 'Kebakaran'], ans: 1, exp: 'Gempa dasar laut mendorong air laut membentuk tsunami.' },
+{ q: 'Alat pencatat getaran gempa bumi disebut...', opts: ['Termometer', 'Seismograf', 'Barometer', 'Kompas'], ans: 1, exp: 'Seismograf mengukur getaran dan kekuatan gempa.' },
+{ q: 'Faktor manusia penyebab banjir adalah...', opts: ['Hujan deras', 'Buang sampah sembarangan & tebang hutan', 'Letusan gunung', 'Lempeng bumi'], ans: 1, exp: 'Sampah dan kurangnya pohon mengurangi resapan air.' },
+{ q: 'Upaya mencegah atau mengurangi dampak bencana disebut...', opts: ['Mitigasi', 'Reboisasi', 'Erosi', 'Evaporasi'], ans: 0, exp: 'Mitigasi adalah upaya mengurangi risiko bencana.' },
+{ q: 'Fungsi akar pohon di daerah perbukitan adalah...', opts: ['Membuat licin', 'Menahan tanah agar tidak longsor', 'Menghambat angin', 'Memicu gempa'], ans: 1, exp: 'Akar pohon mencengkeram tanah dan menyerap air.' },
+{ q: 'Bencana yang sering terjadi saat kemarau panjang adalah...', opts: ['Banjir bandang', 'Kekeringan & kebakaran hutan', 'Tsunami', 'Longsor'], ans: 1, exp: 'Kurangnya hujan memicu kekeringan dan kebakaran.' },
+{ q: 'Cairan panas dari perut gunung saat meletus disebut...', opts: ['Lava / Magma', 'Air terjun', 'Embun', 'Gletser'], ans: 0, exp: 'Magma yang keluar ke permukaan disebut lava.' },
+{ q: 'Siapa yang wajib dipatuhi saat evakuasi di sekolah?', opts: ['Teman bercanda', 'Guru & petugas penyelamat', 'Suara bising', 'Tidak ada'], ans: 1, exp: 'Guru dan petugas mengetahui prosedur keselamatan.' },
+{ q: 'Tindakan terbaik setelah bencana selesai adalah...', opts: ['Main di reruntuhan', 'Gotong royong membersihkan lingkungan', 'Menyalahkan alam', 'Buang sampah'], ans: 1, exp: 'Gotong royong mempercepat pemulihan lingkungan.' }
+]
+}
+};
+
+function startGame(gameId) {
+state.activeGameId = gameId;
+state.activeQuestionIndex = 0;
+state.activeScore = 0;
+state.activeCorrect = 0;
+state.activeWrong = 0;
+document.getElementById('active-game-complete').classList.add('hidden');
+document.getElementById('active-game-options').classList.remove('hidden');
+document.getElementById('active-game-question').classList.remove('hidden');
+navigateTo('play-game');
+renderGameQuestion();
+}
+
+function renderGameQuestion() {
+const game = gamesData[state.activeGameId];
+const q = game.questions[state.activeQuestionIndex];
+state.answeredCurrent = false;
+
+document.getElementById('active-game-title').textContent = game.title;
+document.getElementById('active-game-counter').textContent = `Soal ${state.activeQuestionIndex + 1} dari ${game.questions.length}`;
+document.getElementById('game-progress-bar').style.width = `${((state.activeQuestionIndex + 1) / game.questions.length) * 100}%`;
+document.getElementById('active-game-score').textContent = state.activeScore;
+document.getElementById('active-game-question').textContent = q.q;
+
+const vis = document.getElementById('active-game-visual');
+if (typeof q.svgIdx === 'number') {
+vis.classList.remove('hidden');
+vis.innerHTML = `<div class="w-full h-36 rounded-2xl overflow-hidden">${disasterList[q.svgIdx].svg}</div>`;
+} else {
+vis.classList.add('hidden');
+}
+
+document.getElementById('active-game-feedback').classList.add('hidden');
+document.getElementById('active-game-next').classList.add('hidden');
+document.getElementById('active-game-options').innerHTML = q.opts.map((opt, idx) => `
+<button onclick="answerGame(${idx})" class="game-opt btn-bounce p-4 rounded-2xl bg-sky-50 hover:bg-sky-100 border-2 border-sky-200 font-bold text-navytitle text-base sm:text-lg shadow-sm">${opt}</button>
+`).join('');
+}
+
+function answerGame(idx) {
+if (state.answeredCurrent) return;
+state.answeredCurrent = true;
+const game = gamesData[state.activeGameId];
+const q = game.questions[state.activeQuestionIndex];
+document.querySelectorAll('.game-opt').forEach((b, i) => {
+b.disabled = true;
+if (i === q.ans) b.className = 'p-4 rounded-2xl bg-emerald-100 border-2 border-leafgreen font-bold text-emerald-900 text-base sm:text-lg';
+else if (i === idx) b.className = 'p-4 rounded-2xl bg-rose-100 border-2 border-rose-500 font-bold text-rose-900 text-base sm:text-lg';
+});
+const fb = document.getElementById('active-game-feedback');
+fb.classList.remove('hidden');
+if (idx === q.ans) {
+state.activeScore += 10;
+state.activeCorrect++;
+fb.className = 'max-w-3xl mx-auto mt-6 p-4 rounded-2xl border-2 font-bold text-sm sm:text-base bg-emerald-50 border-leafgreen text-emerald-800';
+fb.innerHTML = `🎉 Benar! (+10 Poin)<br><span class="font-semibold text-slate-700">${q.exp}</span>`;
+} else {
+state.activeWrong++;
+fb.className = 'max-w-3xl mx-auto mt-6 p-4 rounded-2xl border-2 font-bold text-sm sm:text-base bg-rose-50 border-rose-400 text-rose-800';
+fb.innerHTML = `😊 Belum tepat (0 Poin).<br><span class="font-semibold text-slate-700">${q.exp}</span>`;
+}
+document.getElementById('active-game-score').textContent = state.activeScore;
+const nextBtn = document.getElementById('active-game-next');
+nextBtn.classList.remove('hidden');
+nextBtn.textContent = state.activeQuestionIndex === game.questions.length - 1 ? 'Selesaikan Game' : 'Soal Berikutnya';
+}
+
+function nextGameQuestion() {
+const game = gamesData[state.activeGameId];
+if (state.activeQuestionIndex < game.questions.length - 1) {
+state.activeQuestionIndex++;
+renderGameQuestion();
+} else {
+state.completedGames[state.activeGameId] = {
+correct: state.activeCorrect,
+wrong: state.activeWrong,
+points: state.activeScore,
+maxPoints: game.questions.length * 10
+};
+persistState();
+document.getElementById('active-game-options').classList.add('hidden');
+document.getElementById('active-game-question').classList.add('hidden');
+document.getElementById('active-game-visual').classList.add('hidden');
+document.getElementById('active-game-feedback').classList.add('hidden');
+document.getElementById('active-game-next').classList.add('hidden');
+document.getElementById('active-game-complete').classList.remove('hidden');
+document.getElementById('complete-game-score').textContent = state.activeScore;
+showToast('Skor game berhasil disimpan!', 'fa-trophy');
+}
+}
+
+function restartCurrentGame() { startGame(state.activeGameId); }
+
+function updateGameStatuses() {
+for (let i = 1; i <= 4; i++) {
+const badge = document.getElementById('status-game-' + i);
+if (!badge) continue;
+if (state.completedGames[i]) {
+badge.textContent = `Selesai: ${state.completedGames[i].points} Poin`;
+badge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300';
+} else {
+badge.textContent = 'Belum Selesai';
+badge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-white text-slate-500 border';
+}
+}
+}
+
+// --- Recap & Grading ---
+function renderRecap() {
+document.getElementById('recap-student-name').textContent = state.studentName || 'Siswa Hebat (Belum diisi)';
+const keys = Object.keys(state.completedGames);
+let totalCorrect = 0, totalWrong = 0, totalPoints = 0, totalMax = 0;
+keys.forEach(k => {
+totalCorrect += state.completedGames[k].correct;
+totalWrong += state.completedGames[k].wrong;
+totalPoints += state.completedGames[k].points;
+totalMax += state.completedGames[k].maxPoints;
+});
+const finalGrade = totalMax > 0 ? Math.round((totalPoints / totalMax) * 100) : 0;
+let category = 'Nilai Belum Tersedia';
+if (keys.length > 0) {
+if (finalGrade >= 90) category = 'Sangat Baik';
+else if (finalGrade >= 80) category = 'Baik';
+else if (finalGrade >= 70) category = 'Cukup';
+else category = 'Perlu Bimbingan';
+}
+
+document.getElementById('recap-games-done').textContent = `${keys.length} / 4`;
+document.getElementById('recap-correct').textContent = totalCorrect;
+document.getElementById('recap-wrong').textContent = totalWrong;
+document.getElementById('recap-points').textContent = totalPoints;
+document.getElementById('recap-final-grade').textContent = finalGrade;
+document.getElementById('recap-percentage').textContent = `Persentase Keberhasilan: ${finalGrade}%`;
+document.getElementById('recap-category').textContent = category;
+
+const chartEl = document.getElementById('recap-chart');
+const names = { 1: 'Game 1: Tebak Gambar', 2: 'Game 2: Benar/Salah', 3: 'Game 3: Misi Penyelamatan', 4: 'Game 4: Petualangan Kuis' };
+chartEl.innerHTML = [1, 2, 3, 4].map(id => {
+const pts = state.completedGames[id] ? state.completedGames[id].points : 0;
+const status = state.completedGames[id] ? `${pts} / 100` : 'Belum Selesai';
+return `
+<div>
+<div class="flex justify-between text-xs sm:text-sm font-bold text-slate-700 mb-1">
+<span>${names[id]}</span><span>${status}</span>
+</div>
+<div class="w-full h-3 bg-slate-200 rounded-full overflow-hidden">
+<div class="h-full bg-gradient-to-r from-skybrand to-leafgreen transition-all duration-500" style="width:${pts}%"></div>
+</div>
+</div>
+`;
+}).join('');
+}
+
+function openConfirmModal() {
+const m = document.getElementById('confirm-modal');
+m.classList.remove('hidden');
+m.classList.add('flex');
+}
+function closeConfirmModal() {
+const m = document.getElementById('confirm-modal');
+m.classList.add('hidden');
+m.classList.remove('flex');
+}
+function confirmResetAll() {
+state.completedGames = {};
+state.studentName = '';
+document.getElementById('student-name-input').value = '';
+persistState();
+resetDiagnostik();
+closeConfirmModal();
+navigateTo('cover');
+showToast('Seluruh pembelajaran telah diulang dari awal!', 'fa-rotate-right');
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+loadState();
+renderDisasters();
+renderDiagQuestion();
+});
+</script>
+</body>
+</html>
